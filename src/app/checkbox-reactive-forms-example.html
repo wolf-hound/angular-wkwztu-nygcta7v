@@ -1,0 +1,22 @@
+<form [formGroup]="form">
+  <section formGroupName="toppings">
+    <h4>Select your toppings:</h4>
+    <div *ngFor="let option of toppingValues">
+      <p>
+        <mat-checkbox [formControlName]="option">{{ option }}</mat-checkbox>
+      </p>
+    </div>
+  </section>
+
+  <section formGroupName="toppings2">
+    <h4>Select your second set of toppings:</h4>
+    <div *ngFor="let option of toppingValues2">
+      <p>
+        <mat-checkbox [formControlName]="option">{{ option }}</mat-checkbox>
+      </p>
+    </div>
+  </section>
+
+  <h4>You chose:</h4>
+  {{form.value | json}}
+</form>
